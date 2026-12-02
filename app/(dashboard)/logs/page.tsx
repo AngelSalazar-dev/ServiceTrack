@@ -42,8 +42,8 @@ export default function LogsPage() {
   // Form state
   const [date, setDate] = React.useState('');
   const [hours, setHours] = React.useState('');
-  const [returnVisits, setReturnVisits] = React.useState('');
-  const [bibleStudies, setBibleStudies] = React.useState('');
+  const [followUps, setFollowUps] = React.useState('');
+  const [sessions, setSessions] = React.useState('');
   const [notes, setNotes] = React.useState('');
 
   const loadLogs = React.useCallback(async () => {
@@ -68,8 +68,8 @@ export default function LogsPage() {
   const resetForm = () => {
     setDate(new Date().toISOString().split('T')[0]);
     setHours('');
-    setReturnVisits('');
-    setBibleStudies('');
+    setFollowUps('');
+    setSessions('');
     setNotes('');
     setEditingLog(null);
   };
@@ -83,8 +83,8 @@ export default function LogsPage() {
     setEditingLog(log);
     setDate(log.date);
     setHours(String(log.hours));
-    setReturnVisits(String(log.returnVisits));
-    setBibleStudies(String(log.bibleStudies));
+    setFollowUps(String(log.followUps));
+    setSessions(String(log.sessions));
     setNotes(log.notes || '');
     setDialogOpen(true);
   };
@@ -95,8 +95,8 @@ export default function LogsPage() {
     const logData = {
       date,
       hours: parseFloat(hours) || 0,
-      returnVisits: parseInt(returnVisits) || 0,
-      bibleStudies: parseInt(bibleStudies) || 0,
+      followUps: parseInt(followUps) || 0,
+      sessions: parseInt(sessions) || 0,
       notes: notes || null,
     };
 
@@ -146,8 +146,8 @@ export default function LogsPage() {
 
   // Calculate totals
   const totalHours = logs.reduce((sum, log) => sum + log.hours, 0);
-  const totalReturnVisits = logs.reduce((sum, log) => sum + log.returnVisits, 0);
-  const totalBibleStudies = logs.reduce((sum, log) => sum + log.bibleStudies, 0);
+  const totalFollowUps = logs.reduce((sum, log) => sum + log.followUps, 0);
+  const totalSessions = logs.reduce((sum, log) => sum + log.sessions, 0);
 
   return (
     <DashboardLayout>
@@ -186,8 +186,8 @@ export default function LogsPage() {
                   <BookOpen className="h-5 w-5 text-secondary" />
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">{tr('logs_bible_studies')}</p>
-                  <p className="text-2xl font-bold">{totalBibleStudies}</p>
+                  <p className="text-sm text-muted-foreground">{tr('logs_sessions')}</p>
+                  <p className="text-2xl font-bold">{totalSessions}</p>
                 </div>
               </div>
             </CardContent>
@@ -199,8 +199,8 @@ export default function LogsPage() {
                   <Users className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
                 </div>
                 <div>
-                  <p className="text-sm text-muted-foreground">{tr('logs_return_visits')}</p>
-                  <p className="text-2xl font-bold">{totalReturnVisits}</p>
+                  <p className="text-sm text-muted-foreground">{tr('logs_follow_ups')}</p>
+                  <p className="text-2xl font-bold">{totalFollowUps}</p>
                 </div>
               </div>
             </CardContent>
@@ -229,8 +229,8 @@ export default function LogsPage() {
                     <tr className="border-b border-border">
                       <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">{tr('logs_date')}</th>
                       <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">{tr('logs_hours')}</th>
-                      <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">{tr('logs_return_visits')}</th>
-                      <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">{tr('logs_bible_studies')}</th>
+                      <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">{tr('logs_follow_ups')}</th>
+                      <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground">{tr('logs_sessions')}</th>
                       <th className="text-left py-3 px-4 text-sm font-medium text-muted-foreground hidden sm:table-cell">{tr('logs_notes')}</th>
                       <th className="text-right py-3 px-4 text-sm font-medium text-muted-foreground">{tr('logs_actions')}</th>
                     </tr>
@@ -242,8 +242,8 @@ export default function LogsPage() {
                         <td className="py-3 px-4 text-sm">
                           <Badge variant="default">{formatHours(log.hours)}</Badge>
                         </td>
-                        <td className="py-3 px-4 text-sm">{log.returnVisits}</td>
-                        <td className="py-3 px-4 text-sm">{log.bibleStudies}</td>
+                        <td className="py-3 px-4 text-sm">{log.followUps}</td>
+                        <td className="py-3 px-4 text-sm">{log.sessions}</td>
                         <td className="py-3 px-4 text-sm text-muted-foreground hidden sm:table-cell">
                           {log.notes ? (log.notes.length > 40 ? log.notes.substring(0, 40) + '...' : log.notes) : '—'}
                         </td>
@@ -327,27 +327,27 @@ export default function LogsPage() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="returnVisits">{tr('logs_return_visits')}</Label>
+                    <Label htmlFor="followUps">{tr('logs_follow_ups')}</Label>
                     <Input
-                      id="returnVisits"
+                      id="followUps"
                       type="number"
                       min="0"
                       placeholder="0"
-                      value={returnVisits}
-                      onChange={(e) => setReturnVisits(e.target.value)}
+                      value={followUps}
+                      onChange={(e) => setFollowUps(e.target.value)}
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="bibleStudies">{tr('logs_bible_studies')}</Label>
+                  <Label htmlFor="sessions">{tr('logs_sessions')}</Label>
                   <Input
-                    id="bibleStudies"
+                    id="sessions"
                     type="number"
                     min="0"
                     placeholder="0"
-                    value={bibleStudies}
-                    onChange={(e) => setBibleStudies(e.target.value)}
+                    value={sessions}
+                    onChange={(e) => setSessions(e.target.value)}
                   />
                 </div>
 

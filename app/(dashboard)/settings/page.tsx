@@ -15,14 +15,14 @@ export default function SettingsPage() {
   const { user, updateUser } = useAuth();
   const { tr } = useLang();
   const [name, setName] = React.useState('');
-  const [congregation, setCongregation] = React.useState('');
+  const [organization, setOrganization] = React.useState('');
   const [isSaving, setIsSaving] = React.useState(false);
   const [message, setMessage] = React.useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   React.useEffect(() => {
     if (user) {
       setName(user.name);
-      setCongregation(user.congregation || '');
+      setOrganization(user.organization || '');
     }
   }, [user]);
 
@@ -32,7 +32,7 @@ export default function SettingsPage() {
     setMessage(null);
 
     try {
-      await updateUser({ name, congregation: congregation || null });
+      await updateUser({ name, organization: organization || null });
       setMessage({ type: 'success', text: tr('settings_updated') });
     } catch (err: any) {
       setMessage({ type: 'error', text: err.message || 'Failed to update profile' });
@@ -97,13 +97,13 @@ export default function SettingsPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="congregation">{tr('auth_congregation')}</Label>
+                <Label htmlFor="organization">{tr('auth_organization')}</Label>
                 <Input
-                  id="congregation"
+                  id="organization"
                   type="text"
-                  placeholder={tr('auth_congregation_placeholder')}
-                  value={congregation}
-                  onChange={(e) => setCongregation(e.target.value)}
+                  placeholder={tr('auth_organization_placeholder')}
+                  value={organization}
+                  onChange={(e) => setOrganization(e.target.value)}
                 />
               </div>
             </CardContent>

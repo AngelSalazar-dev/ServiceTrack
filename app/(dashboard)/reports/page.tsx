@@ -105,8 +105,8 @@ export default function ReportsPage() {
                   <BookOpen className="h-5 w-5 text-secondary" />
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">{tr('reports_bible_studies')}</p>
-                  <p className="text-xl font-bold">{isLoading ? '...' : stats?.totalBibleStudies || 0}</p>
+                  <p className="text-xs text-muted-foreground">{tr('reports_sessions')}</p>
+                  <p className="text-xl font-bold">{isLoading ? '...' : stats?.totalSessions || 0}</p>
                 </div>
               </div>
             </CardContent>
@@ -118,8 +118,8 @@ export default function ReportsPage() {
                   <Users className="h-5 w-5 text-emerald-600" />
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">{tr('reports_return_visits')}</p>
-                  <p className="text-xl font-bold">{isLoading ? '...' : stats?.totalReturnVisits || 0}</p>
+                  <p className="text-xs text-muted-foreground">{tr('reports_follow_ups')}</p>
+                  <p className="text-xl font-bold">{isLoading ? '...' : stats?.totalFollowUps || 0}</p>
                 </div>
               </div>
             </CardContent>
@@ -191,14 +191,14 @@ export default function ReportsPage() {
             </CardHeader>
             <CardContent>
               <div className="h-[280px] flex items-center justify-center">
-                {stats && (stats.totalHours > 0 || stats.totalReturnVisits > 0 || stats.totalBibleStudies > 0) ? (
+                {stats && (stats.totalHours > 0 || stats.totalFollowUps > 0 || stats.totalSessions > 0) ? (
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                       <Pie
                         data={[
                           { name: tr('reports_pie_hours'), value: stats.totalHours },
-                          { name: tr('reports_pie_visits'), value: stats.totalReturnVisits },
-                          { name: tr('reports_pie_studies'), value: stats.totalBibleStudies },
+                          { name: tr('reports_pie_visits'), value: stats.totalFollowUps },
+                          { name: tr('reports_pie_studies'), value: stats.totalSessions },
                         ]}
                         cx="50%"
                         cy="50%"
@@ -242,16 +242,16 @@ export default function ReportsPage() {
                 </thead>
                 <tbody>
                   <tr className="border-b border-border">
-                    <td className="py-3 px-4 font-medium">{tr('reports_hours_in_ministry')}</td>
+                    <td className="py-3 px-4 font-medium">{tr('reports_total_hours')}</td>
                     <td className="py-3 px-4 text-right font-bold">{formatHours(stats?.totalHours || 0)}</td>
                   </tr>
                   <tr className="border-b border-border">
-                    <td className="py-3 px-4 font-medium">{tr('reports_return_visits_conducted')}</td>
-                    <td className="py-3 px-4 text-right">{stats?.totalReturnVisits || 0}</td>
+                    <td className="py-3 px-4 font-medium">{tr('reports_follow_ups_conducted')}</td>
+                    <td className="py-3 px-4 text-right">{stats?.totalFollowUps || 0}</td>
                   </tr>
                   <tr className="border-b border-border">
-                    <td className="py-3 px-4 font-medium">{tr('reports_bible_studies_conducted')}</td>
-                    <td className="py-3 px-4 text-right">{stats?.totalBibleStudies || 0}</td>
+                    <td className="py-3 px-4 font-medium">{tr('reports_sessions_conducted')}</td>
+                    <td className="py-3 px-4 text-right">{stats?.totalSessions || 0}</td>
                   </tr>
                   <tr>
                     <td className="py-3 px-4 font-medium">{tr('reports_log_count')}</td>

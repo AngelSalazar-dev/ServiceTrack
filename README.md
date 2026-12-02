@@ -93,7 +93,7 @@ model User {
   name         String
   email        String   @unique
   password     String
-  congregation String?
+  organization String?
   logs         Log[]
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
@@ -105,8 +105,8 @@ model Log {
   userId       String
   date         DateTime
   hours        Float
-  returnVisits Int
-  bibleStudies Int
+  followUps Int
+  sessions Int
   notes        String?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt

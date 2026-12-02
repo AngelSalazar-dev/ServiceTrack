@@ -81,8 +81,8 @@ export async function PUT(
       data: {
         ...(body.date ? { date: new Date(body.date) } : {}),
         ...(body.hours !== undefined ? { hours: body.hours } : {}),
-        ...(body.returnVisits !== undefined ? { returnVisits: body.returnVisits } : {}),
-        ...(body.bibleStudies !== undefined ? { bibleStudies: body.bibleStudies } : {}),
+        ...(body.followUps !== undefined ? { followUps: body.followUps } : {}),
+        ...(body.sessions !== undefined ? { sessions: body.sessions } : {}),
         ...(body.notes !== undefined ? { notes: body.notes } : {}),
       },
     });

@@ -72,7 +72,7 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { date, hours, returnVisits, bibleStudies, notes } = body;
+    const { date, hours, followUps, sessions, notes } = body;
 
     if (!date) {
       return NextResponse.json(
@@ -86,8 +86,8 @@ export async function POST(request: NextRequest) {
         userId: user.id,
         date: new Date(date),
         hours: hours || 0,
-        returnVisits: returnVisits || 0,
-        bibleStudies: bibleStudies || 0,
+        followUps: followUps || 0,
+        sessions: sessions || 0,
         notes: notes || null,
       },
     });

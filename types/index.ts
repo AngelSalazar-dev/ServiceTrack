@@ -2,7 +2,7 @@ export interface User {
   id: string;
   name: string;
   email: string;
-  congregation: string | null;
+  organization: string | null;
   createdAt: string;
 }
 
@@ -10,8 +10,8 @@ export interface Log {
   id: string;
   date: string;
   hours: number;
-  returnVisits: number;
-  bibleStudies: number;
+  followUps: number;
+  sessions: number;
   notes: string | null;
   createdAt: string;
 }
@@ -19,14 +19,14 @@ export interface Log {
 export interface WeeklyData {
   name: string;
   hours: number;
-  returnVisits: number;
-  bibleStudies: number;
+  followUps: number;
+  sessions: number;
 }
 
 export interface MonthlyStats {
   totalHours: number;
-  totalReturnVisits: number;
-  totalBibleStudies: number;
+  totalFollowUps: number;
+  totalSessions: number;
   totalLogs: number;
   averageHoursPerLog: number;
 }

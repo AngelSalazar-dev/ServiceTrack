@@ -14,19 +14,19 @@ export async function PUT(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { name, congregation } = body;
+    const { name, organization } = body;
 
     const updated = await prisma.user.update({
       where: { id: user.id },
       data: {
         ...(name ? { name } : {}),
-        ...(congregation !== undefined ? { congregation } : {}),
+        ...(organization !== undefined ? { organization } : {}),
       },
       select: {
         id: true,
         name: true,
         email: true,
-        congregation: true,
+        organization: true,
         createdAt: true,
       },
     });

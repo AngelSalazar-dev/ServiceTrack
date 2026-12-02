@@ -5,7 +5,7 @@ import prisma from '@/lib/prisma';
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { name, email, password, congregation } = body;
+    const { name, email, password, organization } = body;
 
     // Validation
     if (!name || !email || !password) {
@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Create user
-    const user = await createUser(name, email, password, congregation);
+    const user = await createUser(name, email, password, organization);
 
     // Create JWT session
     const token = await signJWT(user.id, user.email);

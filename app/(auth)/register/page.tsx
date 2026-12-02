@@ -21,7 +21,7 @@ export default function RegisterPage() {
   const [email, setEmail] = React.useState('');
   const [password, setPassword] = React.useState('');
   const [confirmPassword, setConfirmPassword] = React.useState('');
-  const [congregation, setCongregation] = React.useState('');
+  const [organization, setOrganization] = React.useState('');
   const [showPassword, setShowPassword] = React.useState(false);
   const [error, setError] = React.useState('');
   const [isLoading, setIsLoading] = React.useState(false);
@@ -43,7 +43,7 @@ export default function RegisterPage() {
     setIsLoading(true);
 
     try {
-      await register(name, email, password, congregation || undefined);
+      await register(name, email, password, organization || undefined);
     } catch (err: any) {
       setError(err.message || 'Failed to create account');
     } finally {
@@ -102,13 +102,13 @@ export default function RegisterPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="congregation">{tr('auth_congregation')}</Label>
+                <Label htmlFor="organization">{tr('auth_organization')}</Label>
                 <Input
-                  id="congregation"
+                  id="organization"
                   type="text"
-                  placeholder={tr('auth_congregation_placeholder')}
-                  value={congregation}
-                  onChange={(e) => setCongregation(e.target.value)}
+                  placeholder={tr('auth_organization_placeholder')}
+                  value={organization}
+                  onChange={(e) => setOrganization(e.target.value)}
                   autoComplete="organization"
                 />
               </div>

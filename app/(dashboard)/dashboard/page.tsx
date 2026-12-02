@@ -101,14 +101,14 @@ export default function DashboardPage() {
           />
           <StatCard
             icon={<BookOpen className="h-5 w-5" />}
-            title={tr('dash_bible_studies')}
-            value={isLoading ? '...' : String(stats?.totalBibleStudies || 0)}
+            title={tr('dash_sessions')}
+            value={isLoading ? '...' : String(stats?.totalSessions || 0)}
             color="secondary"
           />
           <StatCard
             icon={<Users className="h-5 w-5" />}
-            title={tr('dash_return_visits')}
-            value={isLoading ? '...' : String(stats?.totalReturnVisits || 0)}
+            title={tr('dash_follow_ups')}
+            value={isLoading ? '...' : String(stats?.totalFollowUps || 0)}
             color="emerald"
           />
           <StatCard
@@ -197,7 +197,7 @@ export default function DashboardPage() {
                         <div>
                           <p className="text-sm font-medium">{formatDate(log.date)}</p>
                           <p className="text-xs text-muted-foreground">
-                            {formatHours(log.hours)} · {log.bibleStudies} {tr('dash_sessions_unit')}
+                            {formatHours(log.hours)} · {log.sessions} {tr('dash_sessions_unit')}
                           </p>
                         </div>
                         <ChevronRight className="h-4 w-4 text-muted-foreground" />

@@ -83,7 +83,7 @@ export function clearSessionCookie(response: NextResponse) {
 // Get current user from request
 // ==========================================
 
-export async function getCurrentUser(): Promise<{ id: string; name: string; email: string; congregation: string | null; createdAt: string } | null> {
+export async function getCurrentUser(): Promise<{ id: string; name: string; email: string; organization: string | null; createdAt: string } | null> {
   const cookieStore = cookies();
   const token = cookieStore.get(COOKIE_NAME)?.value;
 
@@ -98,7 +98,7 @@ export async function getCurrentUser(): Promise<{ id: string; name: string; emai
       id: true,
       name: true,
       email: true,
-      congregation: true,
+      organization: true,
       createdAt: true,
     },
   });
@@ -112,7 +112,7 @@ export async function getCurrentUser(): Promise<{ id: string; name: string; emai
 }
 
 // Get authenticated user from NextRequest (for API routes)
-export async function getAuthUser(request: NextRequest): Promise<{ id: string; name: string; email: string; congregation: string | null; createdAt: string } | null> {
+export async function getAuthUser(request: NextRequest): Promise<{ id: string; name: string; email: string; organization: string | null; createdAt: string } | null> {
   const token = request.cookies.get(COOKIE_NAME)?.value;
 
   if (!token) return null;
@@ -126,7 +126,7 @@ export async function getAuthUser(request: NextRequest): Promise<{ id: string; n
       id: true,
       name: true,
       email: true,
-      congregation: true,
+      organization: true,
       createdAt: true,
     },
   });
@@ -143,7 +143,7 @@ export async function getAuthUser(request: NextRequest): Promise<{ id: string; n
 // Auth helpers
 // ==========================================
 
-export async function createUser(name: string, email: string, password: string, congregation?: string) {
+export async function createUser(name: string, email: string, password: string, organization?: string) {
   const passwordHash = await hashPassword(password);
 
   const user = await prisma.user.create({
@@ -151,13 +151,13 @@ export async function createUser(name: string, email: string, password: string, 
       name,
       email: email.toLowerCase().trim(),
       password: passwordHash,
-      congregation: congregation || null,
+      organization: organization || null,
     },
     select: {
       id: true,
       name: true,
       email: true,
-      congregation: true,
+      organization: true,
       createdAt: true,
     },
   });
@@ -187,7 +187,7 @@ export async function authenticateUser(email: string, password: string) {
       id: user.id,
       name: user.name,
       email: user.email,
-      congregation: user.congregation,
+      organization: user.organization,
       createdAt: user.createdAt.toISOString(),
     },
   };

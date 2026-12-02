@@ -255,16 +255,16 @@ export default function LandingPage() {
             <div className="space-y-6">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary/10 text-sm font-medium text-secondary">
                 <BookOpen className="h-4 w-4" />
-                {tr('landing_s21_badge')}
+                {tr('landing_reports_badge')}
               </div>
               <h2 className="text-3xl md:text-4xl font-heading font-bold tracking-tight">
-                {tr('landing_s21_title')}
+                {tr('landing_reports_title')}
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                {tr('landing_s21_desc')}
+                {tr('landing_reports_desc')}
               </p>
               <ul className="space-y-3">
-                {[tr('landing_s21_feat1'), tr('landing_s21_feat2'), tr('landing_s21_feat3'), tr('landing_s21_feat4')].map((item, i) => (
+                {[tr('landing_reports_feat1'), tr('landing_reports_feat2'), tr('landing_reports_feat3'), tr('landing_reports_feat4')].map((item, i) => (
                   <li key={i} className="flex items-center gap-3 text-sm">
                     <ChevronRight className="h-4 w-4 text-primary flex-shrink-0" />
                     {item}
@@ -283,11 +283,11 @@ export default function LandingPage() {
                     <div className="text-3xl font-bold font-heading">42.5h</div>
                   </div>
                   <div className="rounded-xl bg-secondary/10 p-4">
-                    <div className="text-sm text-muted-foreground">{tr('dash_bible_studies')}</div>
+                    <div className="text-sm text-muted-foreground">{tr('dash_sessions')}</div>
                     <div className="text-3xl font-bold font-heading">8</div>
                   </div>
                   <div className="rounded-xl bg-emerald-500/10 p-4">
-                    <div className="text-sm text-muted-foreground">{tr('dash_return_visits')}</div>
+                    <div className="text-sm text-muted-foreground">{tr('dash_follow_ups')}</div>
                     <div className="text-3xl font-bold font-heading">24</div>
                   </div>
                   <div className="rounded-xl bg-amber-500/10 p-4">

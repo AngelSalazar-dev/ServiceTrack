@@ -44,11 +44,11 @@ export async function GET(request: NextRequest) {
 
     // Calculate totals
     const totalHours = logs.reduce((sum, log) => sum + log.hours, 0);
-    const totalReturnVisits = logs.reduce((sum, log) => sum + log.returnVisits, 0);
-    const totalBibleStudies = logs.reduce((sum, log) => sum + log.bibleStudies, 0);
+    const totalFollowUps = logs.reduce((sum, log) => sum + log.followUps, 0);
+    const totalSessions = logs.reduce((sum, log) => sum + log.sessions, 0);
 
     // Build weekly data for charts
-    const weeklyData: { name: string; hours: number; returnVisits: number; bibleStudies: number }[] = [];
+    const weeklyData: { name: string; hours: number; followUps: number; sessions: number }[] = [];
     const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
     if (type === 'weekly') {
@@ -60,8 +60,8 @@ export async function GET(request: NextRequest) {
         weeklyData.push({
           name: dayNames[i],
           hours: dayLogs.reduce((s, l) => s + l.hours, 0),
-          returnVisits: dayLogs.reduce((s, l) => s + l.returnVisits, 0),
-          bibleStudies: dayLogs.reduce((s, l) => s + l.bibleStudies, 0),
+          followUps: dayLogs.reduce((s, l) => s + l.followUps, 0),
+          sessions: dayLogs.reduce((s, l) => s + l.sessions, 0),
         });
       }
     } else {
@@ -80,8 +80,8 @@ export async function GET(request: NextRequest) {
         weeklyData.push({
           name: `Week ${w + 1}`,
           hours: weekLogs.reduce((s, l) => s + l.hours, 0),
-          returnVisits: weekLogs.reduce((s, l) => s + l.returnVisits, 0),
-          bibleStudies: weekLogs.reduce((s, l) => s + l.bibleStudies, 0),
+          followUps: weekLogs.reduce((s, l) => s + l.followUps, 0),
+          sessions: weekLogs.reduce((s, l) => s + l.sessions, 0),
         });
       }
     }
@@ -96,8 +96,8 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       stats: {
         totalHours,
-        totalReturnVisits,
-        totalBibleStudies,
+        totalFollowUps,
+        totalSessions,
         totalLogs: logs.length,
         averageHoursPerLog: logs.length > 0 ? totalHours / logs.length : 0,
       },

@@ -9,7 +9,7 @@ interface AuthContextType {
   isLoading: boolean;
   isAuthenticated: boolean;
   login: (email: string, password: string, redirectTo?: string) => Promise<void>;
-  register: (name: string, email: string, password: string, congregation?: string) => Promise<void>;
+  register: (name: string, email: string, password: string, organization?: string) => Promise<void>;
   logout: () => Promise<void>;
   updateUser: (data: Partial<User>) => Promise<void>;
 }
@@ -62,11 +62,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     router.refresh();
   }, [router]);
 
-  const register = React.useCallback(async (name: string, email: string, password: string, congregation?: string) => {
+  const register = React.useCallback(async (name: string, email: string, password: string, organization?: string) => {
     const res = await fetch('/api/auth/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email: email.toLowerCase().trim(), password, congregation }),
+      body: JSON.stringify({ name, email: email.toLowerCase().trim(), password, organization }),
       credentials: 'include',
     });
 

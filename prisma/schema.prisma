@@ -15,7 +15,7 @@ model User {
   name         String
   email        String   @unique
   password     String   @map("password_hash")
-  congregation String?
+  organization String? @map("congregation")
   logs         Log[]
   chatConversations ChatConversation[]
   chatMessages ChatMessage[]
@@ -32,8 +32,8 @@ model Log {
   userId       String   @map("user_id")
   date         DateTime @db.Date
   hours        Float    @default(0)
-  returnVisits Int      @default(0) @map("return_visits")
-  bibleStudies Int      @default(0) @map("bible_studies")
+  followUps Int      @default(0) @map("return_visits")
+  sessions Int      @default(0) @map("bible_studies")
   notes        String?  @db.Text
   createdAt    DateTime @default(now()) @map("created_at")
   updatedAt    DateTime @updatedAt @map("updated_at")
